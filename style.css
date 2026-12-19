@@ -1,0 +1,144 @@
+/* eb-garamond-latin-ext-400-normal */
+@font-face {
+  font-family: 'EB Garamond';
+  font-display: swap;
+  font-weight: 400;
+  src: url(/static/font/eb-garamond/eb-garamond-latin-400-normal.woff2) format('woff2'), url(/static/font/eb-garamond/eb-garamond-latin-400-normal.woff) format('woff');
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --purple: #BF00FF;
+  --orange: #F2AB1C;
+  --dark-gray: #372549;
+  --light-red: #FF6978;
+  --teal: #DBF9F0;
+  --light-gray: hsl(0 0% 10%);
+
+  --c-primary: var(--purple);
+  --c-secondary: var(--light-gray);
+  --c-accent: var(--orange);
+}
+
+header {
+  margin-block: clamp(1.5em, 4vh, 2.5em);
+}
+
+.site-header {
+  display: grid;
+  grid-template-columns: auto 1fr max-content;
+  align-items: center;
+}
+
+.site-header > :last-child {
+  grid-column: 3;
+}
+
+.site-header:hover .band-icon {
+  filter: drop-shadow(0 0 5px var(--purple));
+}
+
+nav ul {
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+:where(a, input, textarea) {
+  font: inherit;
+}
+
+:where(.site-header, nav) a:visited {
+  color: inherit;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Young Serif", serif;
+  font-weight: 800;
+}
+
+body {
+  line-height: 1.5;
+  font-family: 'EB Garamond', sans-serif;
+  font-size: 1.5rem;
+  color: var(--purple);
+  background-color: var(--c-secondary);
+}
+
+.content {
+  --viewport-padding: 2rem;
+
+  display: grid;
+  grid-template-columns:
+    1fr min(calc(100% - 2 * var(--viewport-padding)), 60ch) 1fr;
+  gap: 0 var(--viewport-padding);
+  margin-inline: auto;
+  max-width: 80rem;
+}
+
+.content > * {
+  grid-column: 2;
+}
+
+.content > .full-bleed {
+  grid-column: 1 / -1;
+}
+
+.flex {
+  display: flex;
+  gap: var(--gap, 1em);
+  align-items: center;
+}
+
+.split {
+  display: flex;
+  align-items: center;
+}
+
+.split > :last-child {
+  margin-inline-start: auto;
+}
+
+.band-icon {
+  width: 1.5lh;
+  stroke: currentColor;
+  fill: currentColor;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+.stack {
+  display: grid;
+  place-items: center;
+}
+
+.stack > * {
+  grid-area: 1 / 1;
+}
+
+.under-construction-banner {
+  font-size: 3rem;
+  color: white;
+  backdrop-filter: blur(2px);
+}
+
+table {
+  text-align: left;
+  border-collapse: collapse;
+}
+
+thead tr {
+  border-top: 1px solid var(--c-accent);
+  border-bottom: 1px solid var(--c-accent);
+}
+
+hr {
+  background-color: var(--c-accent);
+}
